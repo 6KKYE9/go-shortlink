@@ -4,6 +4,7 @@ import (
 	"flag"
 	"log"
 	"net/http"
+	"time"
 )
 
 func main() {
@@ -25,7 +26,8 @@ func main() {
 
 	mux := http.NewServeMux()
 	srv.Register(mux)
-	log.Fatal(http.ListenAndServe(*addr, mux))
+	httpSrv := &http.Server{Addr: *addr, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
+	log.Fatal(httpSrv.ListenAndServe())
 }
 
 func splitNodes(s string) []string {
